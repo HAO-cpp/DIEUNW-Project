@@ -1,37 +1,77 @@
-# HƯỚNG DẪN SỬ DỤNG MÃ NGUỒN DIEUNW
+# DIEUNW - Mạng Xã Hội Học Tập & Kết Nối Học Đường
 
-## Chạy trên máy cá nhân
+![Node.js](https://shields.io)
+![SQLite](https://shields.io)
+![HTML5](https://shields.io)
+![CSS3](https://shields.io)
+![JavaScript](https://shields.io)
 
-Cần Node.js phiên bản 22.13 trở lên. Backend sử dụng module SQLite có sẵn trong Node.js nên không cần chạy `npm install`.
+**DIEUNW** là nền tảng web kết nối học sinh, hỗ trợ tự học, thảo luận nhóm, nhắn tin riêng tư và quản lý hoạt động câu lạc bộ trong trường học.
 
-```sh
+---
+
+## Tính năng nổi bật
+
+* **Không gian Tự học & Học nhóm:** Phân chia tài nguyên và phòng học theo các môn học cụ thể.
+* **Trò chuyện & Nhắn tin:** Hỗ trợ phòng chat công khai, nhắn tin trực tiếp và gọi điện trực tuyến.
+* **Quản lý Câu lạc bộ (CLB) & Thông báo:** Duyệt yêu cầu lập CLB, phân quyền màu huy hiệu và đăng bài thông báo.
+* **Hồ sơ & Thẻ điện tử (E-Card):** Quản lý bạn bè, bài viết cá nhân và E-Card thành viên.
+* **Xác thực & Bảo mật:** Đăng ký và khôi phục mật khẩu qua mã OTP email, tự động phân quyền quản trị.
+* **Giải trí & Video:** Tích hợp khu vực thư giãn và video học tập.
+
+---
+
+## Công nghệ sử dụng
+
+* **Frontend:** HTML5, CSS3, Vanilla JavaScript (tối ưu hình ảnh định dạng `.avif`).
+* **Backend:** Node.js (từ phiên bản `22.13` trở lên).
+* **Cơ sở dữ liệu:** 
+  * **SQLite (tích hợp sẵn):** Lưu trữ tài khoản, phiên đăng nhập, bạn bè, bài viết, tin nhắn và thông tin CLB.
+  * **MockAPI:** Lưu trữ dữ liệu tài nguyên học tập và phòng chat công khai.
+* **Dịch vụ Email:** EmailJS (gửi mã xác thực OTP).
+
+---
+
+## Hướng dẫn cài đặt và chạy dự án
+
+### 1. Yêu cầu hệ thống
+* Cài đặt **Node.js phiên bản 22.13 trở lên** (dự án sử dụng module `node:sqlite` tích hợp sẵn nên không cần cài đặt thêm thư viện ngoài qua `npm install`).
+
+### 2. Khởi chạy trên máy cá nhân
+
+```bash
+git clone https://github.com
+cd DIEUNW-Project
 npm start
 ```
 
-Mở `http://127.0.0.1:4173` trên trình duyệt. SQLite sẽ tạo file `data/dieunw.sqlite` trong lần chạy đầu tiên. Hãy sao lưu file này nếu muốn giữ lại tài khoản, bài viết, danh sách bạn bè và tin nhắn riêng.
+Mở trình duyệt và truy cập địa chỉ: `http://127.0.0.1:4173`
 
-## Xác minh email
+> **Lưu ý:** Ở lần chạy đầu tiên, hệ thống sẽ tự động khởi tạo tệp cơ sở dữ liệu tại `data/dieunw.sqlite`. Hãy sao lưu tệp này định kỳ để giữ lại dữ liệu người dùng và bài viết.
 
-Khi đăng ký hoặc khôi phục mật khẩu, hệ thống gửi mã OTP qua dịch vụ EmailJS hiện có. Có thể cấu hình lại các giá trị sau bằng biến môi trường:
+---
 
-- `EMAILJS_SERVICE_ID`
-- `EMAILJS_TEMPLATE_ID`
-- `EMAILJS_PUBLIC_KEY`
+## Cấu hình biến môi trường
 
-Trong môi trường phát triển trên máy cá nhân, nếu gửi email thất bại, API sẽ trả mã OTP chỉ dùng cho môi trường phát triển. Không chạy với `NODE_ENV=production` khi chưa cấu hình EmailJS. Ở môi trường production, API không trả mã OTP.
+Khi triển khai lên môi trường thực tế hoặc thay đổi dịch vụ gửi mail, cấu hình các biến môi trường sau:
 
-Khi triển khai qua HTTPS, đặt `COOKIE_SECURE=1`. Giữ kín file cơ sở dữ liệu SQLite và các bản sao lưu.
+* `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`: Thông tin cấu hình dịch vụ gửi mã OTP qua EmailJS.
+* `COOKIE_SECURE`: Đặt giá trị bằng `1` khi triển khai qua giao thức `HTTPS`.
+* `NODE_ENV`: Đặt giá trị bằng `production` khi đưa ứng dụng lên môi trường chạy thật (tắt chế độ trả về mã OTP trực tiếp qua API).
 
-## Chạy kiểm thử
+---
 
-```sh
-npm test
-```
+## Kiểm thử & Phân quyền
 
-Các tài nguyên học tập và phòng học/trò chuyện công khai vẫn sử dụng MockAPI. Tài khoản, phiên đăng nhập, danh sách bạn bè, bài viết và cuộc trò chuyện riêng được lưu trong SQLite của ứng dụng.
+* **Chạy kiểm thử:** Sử dụng lệnh `npm test` để chạy các kịch bản kiểm thử tự động trong thư mục `tests/`.
+* **Tài khoản Quản trị viên (Admin):** Email `k18th.hao2802@nqd.edu.vn` được mặc định cấp quyền quản trị khi server khởi động. Quản trị viên có quyền thêm danh sách email của trường và xét duyệt yêu cầu tạo câu lạc bộ mới.
 
-## Quản trị viên và câu lạc bộ
+---
 
-Tài khoản `k18th.hao2802@nqd.edu.vn` được thiết lập làm quản trị viên khi server khởi động. Các tài khoản đã tồn tại sẽ được cập nhật tự động. Nếu địa chỉ email này đăng ký sau, tài khoản sẽ nhận quyền quản trị ngay khi đăng ký. Quản trị viên có thể thêm địa chỉ email của trường tại trang hồ sơ, kể cả địa chỉ chưa đăng ký.
+## Cấu trúc thư mục chính
 
-Thành viên đã đăng nhập có thể gửi yêu cầu tạo trang câu lạc bộ tại mục **CLB**. Người được chọn làm quản lý phải có tài khoản DIEUNW. Quản trị viên sẽ duyệt hoặc từ chối yêu cầu. Quản lý câu lạc bộ đã được duyệt sẽ có nhãn chức vụ theo màu câu lạc bộ trên hồ sơ và có thể đăng bài trong mục **Thông báo**. Thông tin câu lạc bộ, quyết định duyệt, email quản trị viên và thông báo được lưu trong SQLite.
+* `data/`: Chứa tệp cơ sở dữ liệu `dieunw.sqlite`.
+* `tests/`: Chứa các tệp mã nguồn kiểm thử tự động.
+* `server.js`: Tệp khởi chạy máy chủ backend và xử lý API.
+* `package.json`: Khai báo thông tin dự án và các câu lệnh thực thi (`start`, `test`).
+* Các tệp giao diện và xử lý chức năng: `index.html`, `tu-hoc.html`, `hoc-nhom.html`, `tro-chuyen.html`, `messages.html`, `clubs.html`, `announcements.html`, `profile.html` cùng các tệp `.js` và `.css` tương ứng.
