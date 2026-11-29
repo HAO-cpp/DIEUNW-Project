@@ -1,10 +1,4 @@
-# DIEUNW - Mạng Xã Hội Học Tập & Kết Nối Học Đường
-
-![Node.js](https://shields.io)
-![SQLite](https://shields.io)
-![HTML5](https://shields.io)
-![CSS3](https://shields.io)
-![JavaScript](https://shields.io)
+# DIEUNW - Mạng Xã Hội Học Tập & Kết Nối Dành Cho Học Sinh THPT Chuyên Nguyễn Quang Diêu
 
 **DIEUNW** là nền tảng web kết nối học sinh, hỗ trợ tự học, thảo luận nhóm, nhắn tin riêng tư và quản lý hoạt động câu lạc bộ trong trường học.
 
@@ -17,7 +11,7 @@
 * **Quản lý Câu lạc bộ (CLB) & Thông báo:** Duyệt yêu cầu lập CLB, phân quyền màu huy hiệu và đăng bài thông báo.
 * **Hồ sơ & Thẻ điện tử (E-Card):** Quản lý bạn bè, bài viết cá nhân và E-Card thành viên.
 * **Xác thực & Bảo mật:** Đăng ký và khôi phục mật khẩu qua mã OTP email, tự động phân quyền quản trị.
-* **Giải trí & Video:** Tích hợp khu vực thư giãn và video học tập.
+* **Giải trí & Video:** Tích hợp khu vực thư giãn và video học tập / giải trí.
 
 ---
 
@@ -61,11 +55,9 @@ Khi triển khai lên môi trường thực tế hoặc thay đổi dịch vụ 
 
 ---
 
-## Kiểm thử & Phân quyền
+## Kiểm thử
 
 * **Chạy kiểm thử:** Sử dụng lệnh `npm test` để chạy các kịch bản kiểm thử tự động trong thư mục `tests/`.
-* **Tài khoản Quản trị viên (Admin):** Email `k18th.hao2802@nqd.edu.vn` được mặc định cấp quyền quản trị khi server khởi động. Quản trị viên có quyền thêm danh sách email của trường và xét duyệt yêu cầu tạo câu lạc bộ mới.
-
 ---
 
 ## Cấu trúc thư mục chính
