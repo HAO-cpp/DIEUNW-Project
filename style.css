@@ -7108,3 +7108,104 @@ html.dark-mode .dieunw-icon--sun {
   opacity: 1;
   transition-delay: 150ms;
 }
+
+/* === CUSTOM DROPDOWN CHO QUYỀN RIÊNG TƯ (DIEUNW) === */
+.dieunw-select {
+  width: 155px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  font-size: 14px;
+}
+
+.dieunw-selected {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  padding: 7px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 250ms ease;
+}
+
+body.dark-mode .dieunw-selected,
+body.theme-dark .dieunw-selected {
+  background-color: #2a2f3b;
+  color: #ffffff;
+  border-color: #3f4656;
+}
+
+.dieunw-select .arrow {
+  height: 11px;
+  width: 14px;
+  transform: rotate(-90deg);
+  fill: currentColor;
+  transition: transform 300ms ease;
+}
+
+.dieunw-select.open .arrow,
+.dieunw-select:hover .arrow {
+  transform: rotate(0deg);
+}
+
+.dieunw-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 8px;
+  padding: 5px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 250ms ease;
+}
+
+body.dark-mode .dieunw-options,
+body.theme-dark .dieunw-options {
+  background-color: #2a2f3b;
+  border-color: #3f4656;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.dieunw-select.open .dieunw-options,
+.dieunw-select:hover .dieunw-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dieunw-option {
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #1e293b;
+  transition: background-color 200ms;
+}
+
+body.dark-mode .dieunw-option,
+body.theme-dark .dieunw-option {
+  color: #ffffff;
+}
+
+.dieunw-option:hover {
+  background-color: #f1f5f9;
+}
+
+body.dark-mode .dieunw-option:hover,
+body.theme-dark .dieunw-option:hover {
+  background-color: #323741;
+}
+
+/* Ẩn mục đang được chọn giống hiệu ứng gốc của bạn */
+.dieunw-option.active {
+  display: none;
+}
