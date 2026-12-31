@@ -1092,6 +1092,35 @@
 	}
 })();
 </script>
+<script>
+window.addEventListener("load", () => {
+  const btn = document.querySelector(".nav-brand-toggle");
+  const menu = document.getElementById("main-nav-menu");
+  if (!btn || !menu) return;
+
+  // Đảm bảo nút luôn nổi lên trên cùng để nhận click
+  btn.style.position = "relative";
+  btn.style.zIndex = "100001";
+
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation(); // Chặn code cũ bị lỗi làm kẹt nút
+
+    const isClosed = menu.hasAttribute("hidden") || getComputedStyle(menu).display === "none";
+    if (isClosed) {
+      menu.removeAttribute("hidden");
+      menu.style.setProperty("display", "flex", "important");
+      menu.style.setProperty("z-index", "100000", "important");
+      btn.setAttribute("aria-expanded", "true");
+    } else {
+      menu.setAttribute("hidden", "");
+      menu.style.setProperty("display", "none", "important");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  }, true);
+});
+</script>
+
 
 </body>
 </html>
