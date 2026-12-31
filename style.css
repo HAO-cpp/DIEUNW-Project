@@ -7068,3 +7068,45 @@ img.post-card-avatar {
         100% { opacity: 1; transform: translateY(-15vh);}
     }
 }
+
+.dieunw-toggle {
+  background-color: var(--bg-card, #ffffff);
+  color: var(--text-main, #1e293b);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  line-height: 1;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dieunw-theme-input {
+  display: none;
+}
+
+.dieunw-icon {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  transition: transform 500ms;
+  line-height: 0.1;
+}
+
+.dieunw-icon--moon {
+  transition-delay: 200ms;
+}
+
+.dieunw-icon--sun {
+  transform: scale(0);
+}
+
+#nav-theme-toggle:checked + .dieunw-icon--moon {
+  transform: rotate(360deg) scale(0);
+}
+
+#nav-theme-toggle:checked ~ .dieunw-icon--sun {
+  transition-delay: 200ms;
+  transform: scale(1) rotate(360deg);
+}

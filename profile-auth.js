@@ -126,13 +126,14 @@ document.addEventListener("DOMContentLoaded", () => {
 	const themeBtn = document.getElementById("nav-theme-toggle");
 	if (localStorage.getItem("dieunw_dark_mode") === "1") {
 		document.body.classList.add("dark-mode");
-		if (themeBtn) themeBtn.textContent = "☀️";
+		if (themeBtn) themeBtn.checked = true;
 	}
-	themeBtn?.addEventListener("click", () => {
-		const isDark = document.body.classList.toggle("dark-mode");
+	themeBtn?.addEventListener("change", () => {
+		const isDark = themeBtn.checked;
+		document.body.classList.toggle("dark-mode", isDark);
 		localStorage.setItem("dieunw_dark_mode", isDark ? "1" : "0");
-		themeBtn.textContent = isDark ? "☀️" : "🌙";
 	});
+
 
 	if (location.hash === "#register" && loginView && registerView) {
 		loginView.style.display = "none";

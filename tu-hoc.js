@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 2. ĐỒNG BỘ CHỦ ĐỀ SÁNG / TỐI PHÒNG TỰ HỌC & NAVBAR
     const themeSelector = document.getElementById("theme-selector");
-    const navThemeBtn = document.querySelector(".nav-theme-toggle");
+    const navThemeBtn = document.getElementById("nav-theme-toggle");
 
     function applyStudyTheme(val, syncGlobal = true) {
         const mode = val || "default";
@@ -150,11 +150,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (syncGlobal) {
             localStorage.setItem("dieunw_theme", isDark ? "dark" : "light");
+            localStorage.setItem("dieunw_dark_mode", isDark ? "1" : "0");
             localStorage.setItem("darkMode", isDark ? "1" : "0");
         }
         if (navThemeBtn) {
-            navThemeBtn.textContent = isDark ? "☀️" : "🌙";
-            navThemeBtn.setAttribute("aria-pressed", String(isDark));
+            navThemeBtn.checked = isDark;
+            navThemeBtn.setAttribute("aria-checked", String(isDark));
         }
         if (themeSelector && themeSelector.value !== mode) {
             themeSelector.value = mode;
@@ -163,18 +164,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const globalDark = document.documentElement.classList.contains("dark-mode")
         || document.body.classList.contains("dark-mode")
+        || localStorage.getItem("dieunw_dark_mode") === "1"
         || localStorage.getItem("dieunw_theme") === "dark";
     const initialStudyTheme = localStorage.getItem("dieunw_study_theme") || (globalDark ? "dark" : "default");
     applyStudyTheme(initialStudyTheme, false);
 
     themeSelector?.addEventListener("change", (e) => applyStudyTheme(e.target.value, true));
 
-    navThemeBtn?.addEventListener("click", (e) => {
-        e.preventDefault();
+    navThemeBtn?.addEventListener("change", (e) => {
         e.stopImmediatePropagation();
-        const nextIsDark = !document.body.classList.contains("dark-mode");
+        const nextIsDark = navThemeBtn.checked;
         applyStudyTheme(nextIsDark ? "dark" : "default", true);
     }, true);
+
 
     // 3. TRÌNH PHÁT NHẠC PLAYLIST + KHO NHẠC ONLINE + SHUFFLE + ĐĨA QUAY
     const audioPanel = document.getElementById("audio-player-panel");
