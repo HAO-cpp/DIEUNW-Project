@@ -1,5 +1,5 @@
 (() => {
-    const API_BASE = "https://dieunw.onrender.com";
+    var API_BASE = "https://dieunw.onrender.com";
     const POSTS_API = `${API_BASE}/api/posts`;
     const FALLBACK_AVATAR = "./DIEU.avif";
     const LIKE_ICON = "./icon-like.avif";

@@ -1,4 +1,4 @@
-const API_BASE = "https://dieunw.onrender.com";
+var API_BASE = "https://dieunw.onrender.com";
 
 document.addEventListener("DOMContentLoaded", () => {
 	window.dieunwCreateProgressBar = function (host) {

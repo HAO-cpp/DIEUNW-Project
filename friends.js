@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const FALLBACK_AVATAR = "./DIEU.avif";
 
 	const list = document.getElementById("friends-list");

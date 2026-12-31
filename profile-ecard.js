@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 
 	let activeProfileUser = null;
 	let viewerUser = null;

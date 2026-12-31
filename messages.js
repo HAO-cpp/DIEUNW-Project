@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const loadingState = document.getElementById("messages-loading");
 	const authGate = document.getElementById("messages-auth-gate");
 	const app = document.getElementById("messages-app");

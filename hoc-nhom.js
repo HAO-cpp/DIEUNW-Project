@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const POSTS_API = `${API_BASE}/api/posts`;
 
 	const tabButtons = [...document.querySelectorAll(".group-tab[data-tab]")];

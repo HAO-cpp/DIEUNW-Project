@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const MUSIC_API = `${API_BASE}/api/music`;
 	const PLAYLIST_API = `${API_BASE}/api/playlists`;
 

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const clubsList = document.getElementById("clubs-list");
 	const clubsStatus = document.getElementById("clubs-status");
 	const requestForm = document.getElementById("club-request-form");

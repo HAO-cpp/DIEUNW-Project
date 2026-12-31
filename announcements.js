@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const API_BASE = "https://dieunw.onrender.com";
+	var API_BASE = "https://dieunw.onrender.com";
 	const feed = document.getElementById("announcement-feed");
 	const composer = document.getElementById("announcement-composer");
 	const form = document.getElementById("announcement-form");
