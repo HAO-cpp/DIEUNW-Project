@@ -1253,7 +1253,7 @@ function validatePassword(password) {
 	}
 }
 
-function validateProfileImage(value, required = false, maxBytes = 700000) {
+function validateProfileImage(value, required = false, maxBytes = 20000000) {
 	const image = String(value || "").trim();
 	if (!image && !required) return "";
 	if (image.startsWith("/uploads/")) return image;
