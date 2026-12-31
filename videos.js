@@ -292,6 +292,10 @@ document.addEventListener("DOMContentLoaded", () => {
 			notify("Vui lòng chọn tệp video trước khi đăng.", "warning");
 			return;
 		}
+		if (videoFile.size > 120 * 1024 * 1024) {
+			notify("Tệp video phải nhỏ hơn hoặc bằng 120 MB.", "warning");
+			return;
+		}
 
 		const submitBtn = document.getElementById("btn-submit-video");
 		submitBtn.disabled = true;

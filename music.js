@@ -841,6 +841,10 @@ document.addEventListener("DOMContentLoaded", () => {
 			notify("Bạn cần chọn một tệp âm thanh để tải lên.", "warning");
 			return;
 		}
+		if (audioFile.size > 50 * 1024 * 1024) {
+			notify("Tệp âm thanh phải nhỏ hơn hoặc bằng 50 MB.", "warning");
+			return;
+		}
 		const title = document.getElementById("music-title-input").value.trim();
 		const artist = document.getElementById("music-artist-input").value.trim() || currentUser?.name || "Thành viên DIEUNW";
 		const genre = document.getElementById("music-genre-select").value || "Khác";

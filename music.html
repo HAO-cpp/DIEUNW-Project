@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#1769aa">
-	<link rel="stylesheet" href="./style.css?v=9">
+	<link rel="stylesheet" href="./style.css?v=10">
 	<link rel="icon" type="image/png" href="./DIEU.avif?v=9">
 	<title>Kho nhạc trực tuyến - DIEUNW</title>
 	<style>
@@ -459,7 +459,7 @@
             <div>
                 <label class="input-group-label" for="music-audio-file">Chọn tệp âm thanh (MP3/WAV/M4A/OGG/FLAC) *</label>
                 <input type="file" id="music-audio-file" accept="audio/*">
-                <div id="music-audio-filename" class="profile-extra-hint">Chưa chọn tệp âm thanh</div>
+                <div id="music-audio-filename" class="profile-extra-hint">Chưa chọn tệp âm thanh · Tối đa 50 MB</div>
             </div>
             <div class="full-span">
                 <label class="input-group-label" for="music-cover-file">Ảnh bìa bài hát (tùy chọn)</label>
@@ -495,30 +495,7 @@
         <p class="feed-state">Đang tải danh sách nhạc...</p>
     </section>
 
-    <!-- Thanh điều khiển phát nhạc cố định dưới đáy -->
-    <div id="music-deck-bar" hidden>
-        <div class="deck-track-info">
-            <img id="deck-cover" src="./DIEU.avif" alt="">
-            <div style="min-width:0;">
-                <div id="deck-title" style="font-weight:800; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Chưa phát bài hát</div>
-                <div id="deck-artist" style="font-size:12px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">--</div>
-            </div>
-        </div>
-        <div class="deck-controls-center">
-            <div class="deck-buttons">
-                <button type="button" id="deck-prev-btn" title="Bài trước">⏮</button>
-                <button type="button" id="deck-play-btn" title="Phát / Tạm dừng">▶</button>
-                <button type="button" id="deck-next-btn" title="Bài tiếp">⏭</button>
-            </div>
-            <div class="deck-seek-row">
-                <span id="deck-current-time">0:00</span>
-                <input type="range" id="deck-seek-slider" min="0" max="100" step="0.5" value="0">
-                <span id="deck-duration-time">0:00</span>
-            </div>
-        </div>
-        <button type="button" id="deck-send-global-btn">💿 Nghe xuyên trang</button>
-        <audio id="music-hub-audio" preload="metadata"></audio>
-    </div>
+    <audio id="music-hub-audio" preload="metadata"></audio>
 
 	<!-- Thanh phát nhạc cố định cuối trang -->
 	<div id="music-deck-bar" class="music-deck-bar" hidden>
@@ -530,9 +507,9 @@
 			</div>
 		</div>
 		<div class="music-deck-controls">
-			<button type="button" id="deck-prev-btn" class="music-deck-btn" title="Bài trước">⏮</button>
+			<button type="button" id="deck-prev-btn" class="music-deck-btn" title="Bài trước">‹</button>
 			<button type="button" id="deck-play-btn" class="music-deck-btn main" title="Phát / Tạm dừng">▶</button>
-			<button type="button" id="deck-next-btn" class="music-deck-btn" title="Bài tiếp theo">⏭</button>
+			<button type="button" id="deck-next-btn" class="music-deck-btn" title="Bài tiếp theo">›</button>
 		</div>
 		<div class="music-deck-seek">
 			<span id="deck-current-time">0:00</span>
@@ -542,10 +519,8 @@
 		<button type="button" id="deck-send-global-btn" class="music-deck-global-btn" title="Phát ở đĩa quay trên thanh menu để nghe khi chuyển trang">Nghe xuyên trang</button>
 	</div>
 
-	<audio id="music-hub-audio"></audio>
-
 	<script src="./nav-profile.js?v=9" defer></script>
-	<script src="./music.js?v=9" defer></script>
+	<script src="./music.js?v=10" defer></script>
 	<script>
 (() => {
 	if (window.__dieunwCoreReady) return;

@@ -4,6 +4,7 @@ import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypt
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "libsql";
+import cloudinary from "cloudinary";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SESSION_COOKIE = "dieu_session";
@@ -11,6 +12,9 @@ const SESSION_DURATION = 30 * 24 * 60 * 60 * 1000;
 const OTP_DURATION = 10 * 60 * 1000;
 const MAX_BODY_BYTES = 6 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 40 * 1024 * 1024;
+const MAX_AUDIO_UPLOAD_BYTES = 50 * 1024 * 1024;
+const MAX_VIDEO_UPLOAD_BYTES = 120 * 1024 * 1024;
+const MAX_MULTIPART_OVERHEAD_BYTES = 2 * 1024 * 1024;
 const UPLOAD_DIR = path.join(ROOT, "uploads");
 const STATIC_EXTENSIONS = new Set([
 	".html", ".js", ".css", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif",
@@ -121,7 +125,7 @@ function parseBoundary(contentType) {
 	return match ? match[1].trim().replace(/^"|"$/g, "") : null;
 }
 
-async function parseMultipart(request) {
+async function parseMultipart(request, maxBytes = MAX_UPLOAD_BYTES) {
 	const contentType = request.headers["content-type"] || "";
 	const boundary = parseBoundary(contentType);
 	if (!boundary) throw makeError(400, "Thiếu boundary multipart.");
@@ -129,7 +133,7 @@ async function parseMultipart(request) {
 	let size = 0;
 	for await (const chunk of request) {
 		size += chunk.length;
-		if (size > MAX_UPLOAD_BYTES) throw makeError(413, "Tệp tải lên quá lớn (tối đa 40 MB).");
+		if (size > maxBytes) throw makeError(413, "Yêu cầu tải lên vượt quá giới hạn cho phép.");
 		chunks.push(chunk);
 	}
 
@@ -184,6 +188,17 @@ async function saveUploadedFile(filePart, allowedType = "any") {
 		throw makeError(400, "Định dạng tệp không được hỗ trợ.");
 	}
 
+	const isVideoUpload = allowedType === "video" || (allowedType !== "audio" && videoExts.has(ext));
+	const isAudioUpload = allowedType === "audio" || (!isVideoUpload && audioExts.has(ext));
+	const maxFileBytes = isVideoUpload
+		? MAX_VIDEO_UPLOAD_BYTES
+		: (isAudioUpload ? MAX_AUDIO_UPLOAD_BYTES : MAX_UPLOAD_BYTES);
+	if (filePart.body.length > maxFileBytes) {
+		const maxSizeMb = Math.floor(maxFileBytes / (1024 * 1024));
+		const fileType = isVideoUpload ? "Video" : (isAudioUpload ? "Âm thanh" : "Tệp");
+		throw makeError(413, `${fileType} tải lên tối đa ${maxSizeMb} MB.`);
+	}
+
 	const isVideoOrAudio = videoExts.has(ext) || audioExts.has(ext);
 	const resourceType = imageExts.has(ext) ? "image" : (isVideoOrAudio ? "video" : "raw");
 
@@ -192,6 +207,35 @@ async function saveUploadedFile(filePart, allowedType = "any") {
 	const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
 	if (cloudName && apiKey && apiSecret) {
+		if (isVideoUpload && filePart.body.length > 100 * 1024 * 1024) {
+			cloudinary.v2.config({
+				cloud_name: cloudName,
+				api_key: apiKey,
+				api_secret: apiSecret
+			});
+			const data = await new Promise((resolve, reject) => {
+				const uploadStream = cloudinary.v2.uploader.upload_chunked_stream({
+					resource_type: resourceType,
+					folder: "dieunw_uploads",
+					chunk_size: 20 * 1024 * 1024
+				}, (error, result) => {
+					if (error) reject(error);
+					else resolve(result);
+				});
+				uploadStream.on("error", reject);
+				uploadStream.end(filePart.body);
+			});
+
+			return {
+				fileUrl: data.secure_url,
+				fileName: filePart.fileName,
+				fileType: filePart.contentType || ext.slice(1).toUpperCase(),
+				fileSize: filePart.body.length,
+				isVideo: videoExts.has(ext),
+				isAudio: audioExts.has(ext)
+			};
+		}
+
 		const timestamp = Math.floor(Date.now() / 1000);
 		const folder = "dieunw_uploads";
 		const signatureStr = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
@@ -2002,7 +2046,7 @@ async function handleApi({ request, response, url, db, env, secure }) {
 		const contentType = request.headers["content-type"] || "";
 		let text = "", noteMusicUrl = "", noteMusicTitle = "";
 		if (contentType.startsWith("multipart/form-data")) {
-			const parts = await parseMultipart(request);
+			const parts = await parseMultipart(request, MAX_AUDIO_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES);
 			const fields = {};
 			let audioPart = null;
 			for (const p of parts) {
@@ -2286,7 +2330,7 @@ async function handleApi({ request, response, url, db, env, secure }) {
 		const contentType = request.headers["content-type"] || "";
 		let title = "", artist = "", genre = "Lo-fi / Chill", coverImage = "", audioUrl = "", durationSec = 0;
 		if (contentType.startsWith("multipart/form-data")) {
-			const parts = await parseMultipart(request);
+			const parts = await parseMultipart(request, MAX_AUDIO_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES);
 			const fields = {};
 			let audioPart = null, coverPart = null;
 			for (const p of parts) {
@@ -2414,7 +2458,7 @@ async function handleApi({ request, response, url, db, env, secure }) {
 		const contentType = request.headers["content-type"] || "";
 		let title = "", description = "", videoUrl = "", coverImage = "", musicId = "", musicTitle = "", musicUrl = "";
 		if (contentType.startsWith("multipart/form-data")) {
-			const parts = await parseMultipart(request);
+			const parts = await parseMultipart(request, MAX_VIDEO_UPLOAD_BYTES + MAX_AUDIO_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES);
 			const fields = {};
 			let videoPart = null, coverPart = null, musicPart = null;
 			for (const p of parts) {
@@ -2750,7 +2794,7 @@ async function handleApi({ request, response, url, db, env, secure }) {
 		let fileUrl = "", fileName = "", fileType = "";
 		let musicUrl = "", musicTitle = "";
 		if (contentType.startsWith("multipart/form-data")) {
-			const parts = await parseMultipart(request);
+			const parts = await parseMultipart(request, MAX_UPLOAD_BYTES + MAX_AUDIO_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES);
 			const fields = {};
 			for (const p of parts) {
 				if (p.fileName && p.name === "image") {
@@ -2961,7 +3005,7 @@ async function handleApi({ request, response, url, db, env, secure }) {
 		let fields = {};
 		let filePart = null, imagePart = null, musicPart = null;
 		if (contentType.startsWith("multipart/form-data")) {
-			const parts = await parseMultipart(request);
+			const parts = await parseMultipart(request, MAX_UPLOAD_BYTES + MAX_AUDIO_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES);
 			for (const part of parts) {
 				if (part.fileName && (part.name === "music" || part.name === "audio")) musicPart = part;
 				else if (part.fileName && part.name === "postImage") imagePart = part;
