@@ -251,33 +251,6 @@ body.dark-mode .profile-status-dot {
     border-color: #112436;
 }
 
-.nav-theme-toggle {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    background: rgba(255, 255, 255, 0.92);
-    color: #124d7b;
-    font-size: 16px;
-    cursor: pointer;
-    transition: transform 0.16s ease, background-color 0.16s ease;
-}
-
-.nav-theme-toggle:hover {
-    transform: translateY(-1px);
-    background: #ffffff;
-}
-
-html.dark-mode .nav-theme-toggle,
-body.dark-mode .nav-theme-toggle {
-    background: #173853;
-    border-color: #2f587b;
-    color: #fde68a;
-}
-
 .nav-menu.nav-dropdown-panel {
     position: absolute;
     top: calc(100% + 8px);
