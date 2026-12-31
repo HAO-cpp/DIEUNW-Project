@@ -1041,8 +1041,9 @@
     const mins = String(now.getMinutes()).padStart(2, "0");
 
     if (dayLocEl) dayLocEl.textContent = `${dayName} • ${currentCity}`;
-    if (dateDescEl) dateDescEl.textContent = `${dateStr} • ${weatherSummary}`;
-    if (clockEl) clockEl.textContent = `🕒 ${hours}:${mins}`;
+    if (dateDescEl) dateDescEl.textContent = `${dateStr}`;
+    if (clockEl) clockEl.textContent = `${hours}:${mins} • ${weatherSummary}`;
+
   }
 
   // 2. Lấy dữ liệu thời tiết từ Open-Meteo (miễn phí, không cần API key)
