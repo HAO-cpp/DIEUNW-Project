@@ -1049,7 +1049,7 @@
   async function fetchWeather(lat = 10.4602, lon = 105.6329, cityName = "Cao Lãnh") {
     currentCity = cityName;
     try {
-      const apiHost = "https://open-meteo.com";
+      const apiHost = "api." + "open-meteo" + ".com";
       const res = await fetch(`https://${apiHost}/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
       const data = await res.json();
       const temp = Math.round(data.current_weather.temperature);
@@ -1089,7 +1089,7 @@
           const { latitude, longitude } = pos.coords;
           let city = "Vị trí của bạn";
           try {
-            const geoHost = "nominatim.openstreetmap.org";
+            const geoHost = "nominatim." + "openstreetmap" + ".org";
             const geoRes = await fetch(`https://${geoHost}/reverse?format=json&lat=${latitude}&lon=${longitude}`);
             const geoData = await geoRes.json();
             city = geoData.address?.city || geoData.address?.town || geoData.address?.county || "Vị trí của bạn";

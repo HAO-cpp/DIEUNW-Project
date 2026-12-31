@@ -7309,7 +7309,9 @@ body.theme-dark .dnw-menu-btn:hover {
   position: relative;
   border-radius: 1em;
   width: 100%;
-  min-width: 16em;
+  max-width: 340px; /* Thu gọn bề ngang lại cho cân đối */
+  margin-left: auto; /* Đẩy gọn sang bên tay phải */
+  margin-bottom: 14px;
   height: 7.5em;
   z-index: 2;
   border: solid 0.1em rgba(148, 163, 184, 0.35);
@@ -7317,7 +7319,6 @@ body.theme-dark .dnw-menu-btn:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   cursor: pointer;
-  margin-bottom: 12px;
 }
 
 .card-time-cloud-front {
