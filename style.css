@@ -7068,19 +7068,28 @@ img.post-card-avatar {
         100% { opacity: 1; transform: translateY(-15vh);}
     }
 }
-
+/* === NÚT CHUYỂN CHẾ ĐỘ SÁNG/TỐI MỚI (DIEUNW) === */
 .dieunw-toggle {
-  background-color: var(--bg-card, #ffffff);
-  color: var(--text-main, #1e293b);
+  background-color: #ffffff;
+  color: #f59e0b; /* Mặt trăng màu vàng cam nổi bật trên nền trắng */
   width: 40px;
   height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1.5px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   line-height: 1;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Khi bật chế độ tối: Nền nút tối tiệp với thanh dock, icon màu vàng rực */
+body.dark-mode .dieunw-toggle,
+html.dark-mode .dieunw-toggle {
+  background-color: #0f172a;
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.45);
 }
 
 .dieunw-theme-input {
