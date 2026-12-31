@@ -7068,23 +7068,24 @@ img.post-card-avatar {
         100% { opacity: 1; transform: translateY(-15vh);}
     }
 }
-/* === NÚT CHUYỂN CHẾ ĐỘ SÁNG/TỐI MỚI (DIEUNW) === */
+
+/* === NÚT CHUYỂN CHẾ ĐỘ SÁNG/TỐI MỚI (DIEUNW - BẢN CHỐNG KẸT XOAY) === */
 .dieunw-toggle {
   background-color: #ffffff;
-  color: #f59e0b; /* Mặt trăng màu vàng cam nổi bật trên nền trắng */
+  color: #f59e0b;
   width: 40px;
   height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   cursor: pointer;
-  border: 1.5px solid rgba(245, 158, 11, 0.3);
+  border: 1.5px solid rgba(245, 158, 11, 0.35);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   line-height: 1;
+  overflow: hidden;
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-/* Khi bật chế độ tối: Nền nút tối tiệp với thanh dock, icon màu vàng rực */
 body.dark-mode .dieunw-toggle,
 html.dark-mode .dieunw-toggle {
   background-color: #0f172a;
@@ -7093,29 +7094,44 @@ html.dark-mode .dieunw-toggle {
 }
 
 .dieunw-theme-input {
-  display: none;
+  display: none !important;
 }
 
 .dieunw-icon {
   grid-column: 1 / 1;
   grid-row: 1 / 1;
-  transition: transform 500ms;
-  line-height: 0.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms;
 }
 
+/* Trạng thái Sáng: Hiện mặt trăng, ẩn mặt trời */
 .dieunw-icon--moon {
-  transition-delay: 200ms;
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+  transition-delay: 150ms;
 }
 
 .dieunw-icon--sun {
-  transform: scale(0);
+  transform: rotate(-180deg) scale(0);
+  opacity: 0;
+  transition-delay: 0ms;
 }
 
-#nav-theme-toggle:checked + .dieunw-icon--moon {
+/* Trạng thái Tối (bắt cả checkbox lẫn class dark-mode của trang): Xoay sang mặt trời */
+#nav-theme-toggle:checked ~ .dieunw-icon--moon,
+body.dark-mode .dieunw-icon--moon,
+html.dark-mode .dieunw-icon--moon {
   transform: rotate(360deg) scale(0);
+  opacity: 0;
+  transition-delay: 0ms;
 }
 
-#nav-theme-toggle:checked ~ .dieunw-icon--sun {
-  transition-delay: 200ms;
-  transform: scale(1) rotate(360deg);
+#nav-theme-toggle:checked ~ .dieunw-icon--sun,
+body.dark-mode .dieunw-icon--sun,
+html.dark-mode .dieunw-icon--sun {
+  transform: rotate(360deg) scale(1);
+  opacity: 1;
+  transition-delay: 150ms;
 }
