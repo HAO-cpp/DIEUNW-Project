@@ -106,23 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		})[ch]);
 	}
 
-	// Dropdown navbar & Dark mode toggle trên trang profile
-	const brandToggle = document.querySelector(".nav-brand-toggle");
-	const mainNavMenu = document.getElementById("main-nav-menu");
-	brandToggle?.addEventListener("click", e => {
-		e.stopPropagation();
-		if (!mainNavMenu) return;
-		const nextHidden = !mainNavMenu.hidden;
-		mainNavMenu.hidden = nextHidden;
-		brandToggle.setAttribute("aria-expanded", String(!nextHidden));
-	});
-	document.addEventListener("click", e => {
-		if (mainNavMenu && !mainNavMenu.hidden && !mainNavMenu.contains(e.target) && !brandToggle?.contains(e.target)) {
-			mainNavMenu.hidden = true;
-			brandToggle?.setAttribute("aria-expanded", "false");
-		}
-	});
-
 	const themeBtn = document.getElementById("nav-theme-toggle");
 	if (localStorage.getItem("dieunw_dark_mode") === "1") {
 		document.body.classList.add("dark-mode");
