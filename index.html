@@ -42,8 +42,8 @@
   </label>
 </div>
 
-		</div>
-		<nav id="main-nav-menu" class="nav-menu nav-dropdown-panel" aria-label="Điều hướng chính" hidden>
+</div>
+<nav id="main-nav-menu" class="nav-menu nav-dropdown-panel" aria-label="Điều hướng chính" hidden>
 			<a href="./index.html" class="nav-item active" aria-current="page">Trang chủ</a>
 			<a href="./videos.html" class="nav-item">Video</a>
 			<a href="./music.html" class="nav-item">Kho nhạc</a>
@@ -54,7 +54,7 @@
 			<a href="./tro-chuyen.html" class="nav-item">Phòng trò chuyện</a>
 			<a href="./clubs.html" class="nav-item">CLB</a>
 			<a href="./announcements.html" class="nav-item">Thông báo</a>
-		</nav>
+</nav>
 	</header>
 
 	<div id="hero-banner">
@@ -65,7 +65,9 @@
 		</picture>
 	</div>
 
-	<main class="main-content page-enter">
+	<main class="main-content page-enter home-layout-grid">
+	<!-- CỘT 1 (BÊN TRÁI): Bảng tin, khung đăng bài & đăng nhập -->
+	<div class="home-feed-col">
 		<section class="home-auth-gate" id="feed-auth-gate">
 			<p class="home-auth-eyebrow">BẢNG TIN DIEUNW</p>
 			<h1>Đăng nhập để kết nối cùng bạn học</h1>
@@ -149,19 +151,54 @@
 				</p>
 			</div>
 		</div>
+	</div>
 
-		<!-- Stub ẩn giữ tương thích nếu profile-auth.js cập nhật phần tử hồ sơ -->
-		<div id="profile-container" style="display: none;" hidden aria-hidden="true">
-			<img id="user-display-avatar" src="./DIEU.avif" alt="">
-			<img id="profile-cover-image" alt="" hidden>
-			<span id="user-display-name"></span>
-			<span id="user-display-email"></span>
-			<span id="user-display-class"></span>
-			<span id="user-display-bio"></span>
-			<div id="profile-role-tags"></div>
-			<span class="verified-badge"></span>
+	<!-- CỘT 2 (THANH CÔNG CỤ BÊN PHẢI KIỂU FACEBOOK) -->
+	<aside class="home-right-sidebar">
+		<div class="card-time-cloud" id="dieunw-weather-card" title="Bấm để cập nhật vị trí GPS">
+			<div class="card-time-cloud-front"></div>
+			<div class="card-time-cloud-back">
+				<svg viewBox="0 0 200 200" xmlns="http://w3.org">
+					<path fill="#FFFFFF" d="M32.4,-41C45.2,-42.2,61,-38.6,63.9,-29.9C66.8,-21.2,56.8,-7.2,47.5,1.7C38.2,10.6,29.6,14.4,26.3,28.4C22.9,42.3,24.7,66.4,18.4,73C12,79.7,-2.5,68.8,-19.2,64.4C-35.9,60,-54.8,61.9,-56.2,52.9C-57.7,43.8,-41.7,23.7,-37.5,9.4C-33.3,-5,-41,-13.6,-44.4,-26.2C-47.8,-38.7,-47,-55.2,-38.9,-56.2C-30.7,-57.2,-15.4,-42.7,-2.8,-38.3C9.8,-34,19.6,-39.8,32.4,-41Z" transform="translate(100 100)"></path>
+				</svg>
+			</div>
+			<div class="card-time-cloud-rain-group" id="weather-rain-group">
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+				<div class="card-time-cloud-rain"></div>
+			</div>
+			<p class="card-time-cloud-day" id="weather-day-location">Thứ Năm • Cao Lãnh</p>
+			<p class="card-time-cloud-day-number" id="weather-date-desc">31/12/2026 • Đang tải...</p>
+			<p class="card-time-cloud-hour" id="weather-temp">--°C</p>
+			<p class="card-time-cloud-subhour" id="weather-clock">15:19</p>
+			<div class="card-time-cloud-icon" id="weather-icon-box">
+				<svg stroke-width="0.6" stroke="#d3d3d3" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" height="30px" width="30px">
+					<path fill="#88878d" d="M11 1C11 0.447715 11.4477 0 12 0C12.5523 0 13 0.447715 13 1V2C13 2.00987 12.9998 2.0197 12.9996 2.0295C16.1756 2.22087 18.4004 3.3248 19.9306 4.79921C21.5936 6.40161 22.3489 8.35675 22.6948 9.79114C23.1389 11.6327 21.6012 13 20 13H13V21C13 21.9197 12.6197 22.6707 12.0152 23.1745C11.4335 23.6592 10.6963 23.875 9.99999 23.875C9.30366 23.875 8.56643 23.6592 7.9848 23.1745C7.38023 22.6707 6.99999 21.9197 6.99999 21C6.99999 20.4477 7.4477 20 7.99999 20C8.55227 20 8.99999 20.4477 8.99999 21C8.99999 21.3303 9.11975 21.5168 9.26517 21.638C9.43354 21.7783 9.69631 21.875 9.99999 21.875C10.3037 21.875 10.5664 21.7783 10.7348 21.638C10.8802 21.5168 11 21.3303 11 21V13H3.99999C2.3988 13 0.861067 11.6327 1.30514 9.79114C1.65104 8.35675 2.40634 6.40161 4.06938 4.79921C5.59958 3.3248 7.82434 2.22087 11.0004 2.0295C11.0001 2.0197 11 2.00987 11 2V1Z" clip-rule="evenodd" fill-rule="evenodd"></path>
+				</svg>
+			</div>
 		</div>
-	</main>
+	</aside>
+
+	<!-- Stub ẩn giữ tương thích nếu profile-auth.js cập nhật phần tử hồ sơ -->
+	<div id="profile-container" style="display: none;" hidden aria-hidden="true">
+		<img id="user-display-avatar" src="./DIEU.avif" alt="">
+		<img id="profile-cover-image" alt="" hidden>
+		<span id="user-display-name"></span>
+		<span id="user-display-email"></span>
+		<span id="user-display-class"></span>
+		<span id="user-display-bio"></span>
+		<div id="profile-role-tags"></div>
+		<span class="verified-badge"></span>
+	</div>
+</main>
+
 
 	<!-- Modal tạo bài viết -->
 	<div id="post-modal-overlay" class="modal-overlay" hidden>
@@ -398,45 +435,5 @@
 	}
 })();
 </script>
-<div class="card-time-cloud" id="dieunw-weather-card" title="Bấm để cập nhật vị trí GPS">
-  <div class="card-time-cloud-front"></div>
-  <div class="card-time-cloud-back">
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <path
-        fill="#FFFFFF"
-        d="M32.4,-41C45.2,-42.2,61,-38.6,63.9,-29.9C66.8,-21.2,56.8,-7.2,47.5,1.7C38.2,10.6,29.6,14.4,26.3,28.4C22.9,42.3,24.7,66.4,18.4,73C12,79.7,-2.5,68.8,-19.2,64.4C-35.9,60,-54.8,61.9,-56.2,52.9C-57.7,43.8,-41.7,23.7,-37.5,9.4C-33.3,-5,-41,-13.6,-44.4,-26.2C-47.8,-38.7,-47,-55.2,-38.9,-56.2C-30.7,-57.2,-15.4,-42.7,-2.8,-38.3C9.8,-34,19.6,-39.8,32.4,-41Z"
-        transform="translate(100 100)"
-      ></path>
-    </svg>
-  </div>
-  <div class="card-time-cloud-rain-group" id="weather-rain-group">
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-    <div class="card-time-cloud-rain"></div>
-  </div>
-
-  <!-- Hiển thị Thứ & Khu vực -->
-  <p class="card-time-cloud-day" id="weather-day-location">Thứ Năm • Cao Lãnh</p>
-  <!-- Hiển thị Ngày & Trạng thái thời tiết -->
-  <p class="card-time-cloud-day-number" id="weather-date-desc">31/12/2026 • Đang tải...</p>
-  <!-- Hiển thị Nhiệt độ lớn bên góc phải -->
-  <p class="card-time-cloud-hour" id="weather-temp">--°C</p>
-  <!-- Hiển thị Giờ thực tế -->
-  <p class="card-time-cloud-subhour" id="weather-clock">12:25</p>
-
-  <div class="card-time-cloud-icon" id="weather-icon-box">
-    <svg stroke-width="0.6" stroke="#d3d3d3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="30px" width="30px">
-      <path fill="#88878d" d="M11 1C11 0.447715 11.4477 0 12 0C12.5523 0 13 0.447715 13 1V2C13 2.00987 12.9998 2.0197 12.9996 2.0295C16.1756 2.22087 18.4004 3.3248 19.9306 4.79921C21.5936 6.40161 22.3489 8.35675 22.6948 9.79114C23.1389 11.6327 21.6012 13 20 13H13V21C13 21.9197 12.6197 22.6707 12.0152 23.1745C11.4335 23.6592 10.6963 23.875 9.99999 23.875C9.30366 23.875 8.56643 23.6592 7.9848 23.1745C7.38023 22.6707 6.99999 21.9197 6.99999 21C6.99999 20.4477 7.4477 20 7.99999 20C8.55227 20 8.99999 20.4477 8.99999 21C8.99999 21.3303 9.11975 21.5168 9.26517 21.638C9.43354 21.7783 9.69631 21.875 9.99999 21.875C10.3037 21.875 10.5664 21.7783 10.7348 21.638C10.8802 21.5168 11 21.3303 11 21V13H3.99999C2.3988 13 0.861067 11.6327 1.30514 9.79114C1.65104 8.35675 2.40634 6.40161 4.06938 4.79921C5.59958 3.3248 7.82434 2.22087 11.0004 2.0295C11.0001 2.0197 11 2.00987 11 2V1Z" clip-rule="evenodd" fill-rule="evenodd"></path>
-    </svg>
-  </div>
-</div>
-
 </body>
 </html>

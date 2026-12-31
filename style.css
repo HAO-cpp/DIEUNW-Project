@@ -76,6 +76,48 @@ body {
     clip-path: inset(50%);
 }
 
+/* === BỐ CỤC TRANG CHỦ 2 CỘT KIỂU FACEBOOK (DIEUNW) === */
+.home-layout-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 310px !important;
+  gap: 24px !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  align-items: start !important;
+}
+
+.home-feed-col {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-right-sidebar {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.home-right-sidebar .card-time-cloud {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Tự xếp dọc 1 cột khi xem trên điện thoại */
+@media (max-width: 860px) {
+  .home-layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .home-right-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
 /* =========================================================
    COMPACT TOP-LEFT FIXED COLLAPSIBLE NAVBAR (ALL PAGES)
    ========================================================= */
