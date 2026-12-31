@@ -1120,6 +1120,41 @@ window.addEventListener("load", () => {
   }, true);
 });
 </script>
+<script>
+window.addEventListener("load", () => {
+  const btn = document.querySelector(".nav-brand-toggle");
+  const menu = document.getElementById("main-nav-menu");
+  if (!btn || !menu) return;
+
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    const isCurrentlyOpen = btn.getAttribute("aria-expanded") === "true";
+    const nextState = !isCurrentlyOpen; // Đảo ngược trạng thái: đang false -> thành true
+
+    btn.setAttribute("aria-expanded", String(nextState));
+    if (nextState) {
+      menu.removeAttribute("hidden");
+      menu.style.setProperty("display", "flex", "important");
+      menu.style.setProperty("z-index", "100000", "important");
+    } else {
+      menu.setAttribute("hidden", "");
+      menu.style.setProperty("display", "none", "important");
+    }
+  }, true);
+
+  // Chỉ đóng menu khi thực sự bấm ra ngoài nút và ngoài menu
+  document.addEventListener("click", (e) => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      btn.setAttribute("aria-expanded", "false");
+      menu.setAttribute("hidden", "");
+      menu.style.setProperty("display", "none", "important");
+    }
+  });
+});
+</script>
 
 
 </body>
