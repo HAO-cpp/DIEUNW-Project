@@ -7332,38 +7332,47 @@ main.main-content.home-layout-grid > .home-right-sidebar {
 }
 
 /* === 2. GIAO DIỆN THẺ THỜI TIẾT & 4 TRẠNG THÁI (NẮNG, MÂY, MÙ, MƯA) === */
+/* === THẺ THỜI TIẾT GIAO DIỆN TRẮNG TINH TẾ & TỰ ĐỘNG DARK MODE (DIEUNW) === */
 .card-time-cloud {
   position: relative;
   border-radius: 1.1em;
   width: 100% !important;
   height: 7.8em;
   z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
   transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.45s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   cursor: pointer;
 }
 
-/* Lớp nền gradient mặc định (Trời nhiều mây / Mát mẻ) */
-.card-time-cloud-back {
-  width: 120%;
-  height: 130%;
-  background: linear-gradient(135deg, #475569 0%, #64748b 60%, #94a3b8 100%);
+/* Nền trắng ánh xanh cực nhẹ (tự động giữ nền trắng cho trời nắng & nhiều mây) */
+.card-time-cloud-back,
+.card-time-cloud.is-sunny .card-time-cloud-back,
+.card-time-cloud.is-fog .card-time-cloud-back {
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%) !important;
   position: absolute;
   z-index: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   transition: 0.5s all ease;
 }
 
-/* Dải mờ trang trí phía dưới (bỏ nền vàng nhạt gây chìm chữ) */
+/* Riêng khi trời mưa thật: Chuyển sang nền xanh đen bão tố + hạt mưa rơi */
+.card-time-cloud.is-rain .card-time-cloud-back {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 60%, #0f172a 100%) !important;
+}
+
+/* Dải chân thẻ màu xám nhạt tạo chiều sâu */
 .card-time-cloud-front {
   width: 120%;
-  height: 3.2em;
-  background: rgba(15, 23, 42, 0.22);
-  backdrop-filter: blur(4px);
+  height: 3.1em;
+  background: #f1f5f9 !important;
+  border-top: 1px solid #e2e8f0;
   position: absolute;
   z-index: 2;
   bottom: 0;
@@ -7372,29 +7381,18 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   transition: 0.45s all ease;
 }
 
-/* TRẠNG THÁI 1: TRỜI NẮNG (Gradient chuyển từ Xanh trời sang Vàng nắng ấm) */
-.card-time-cloud.is-sunny .card-time-cloud-back {
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 52%, #f59e0b 100%) !important;
-}
-
-/* TRẠNG THÁI 2: MƯA / DÔNG (Xanh đen bão tố + hạt mưa rơi) */
-.card-time-cloud.is-rain .card-time-cloud-back {
-  background: linear-gradient(135deg, #1e293b 0%, #334155 60%, #0f172a 100%) !important;
-}
-
-/* TRẠNG THÁI 3: SƯƠNG MÙ (Xám bạc dịu) */
-.card-time-cloud.is-fog .card-time-cloud-back {
-  background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%) !important;
+.card-time-cloud.is-rain .card-time-cloud-front {
+  background: rgba(15, 23, 42, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 .card-time-cloud:hover {
   height: 12.2em;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
 }
 
 .card-time-cloud:hover .card-time-cloud-front {
-  height: 3.6em;
-  background: rgba(15, 23, 42, 0.35);
+  height: 3.5em;
 }
 
 .card-time-cloud-back svg {
@@ -7403,7 +7401,7 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   top: -4em;
   left: -2em;
   width: 22em;
-  opacity: 0.28;
+  opacity: 0.15;
   animation: rotate-cloud 18s linear infinite;
   filter: blur(1em);
 }
@@ -7439,25 +7437,25 @@ main.main-content.home-layout-grid > .home-right-sidebar {
 .card-time-cloud-rain:nth-child(7) { left: 75%; animation-delay: 0.7s !important; }
 .card-time-cloud-rain:nth-child(8) { left: 88%; animation-delay: 0.4s !important; }
 
-/* CHỮ TRÊN THẺ (Tất cả đều màu trắng kèm bóng đổ nhẹ -> Không bao giờ bị chìm) */
+/* CHỮ TRÊN NỀN TRẮNG (Màu tối sắc nét, không bóng đổ mờ) */
 .card-time-cloud-day,
 .card-time-cloud-day-number,
 .card-time-cloud-subhour,
 .card-time-cloud-hour {
-  color: #ffffff !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
   margin: 0 !important;
   position: absolute;
   z-index: 3;
+  text-shadow: none !important;
   transition: 0.4s all ease;
 }
 
 .card-time-cloud-day {
   top: 0.85em;
   left: 0.85em;
-  font-size: 1.25em;
+  font-size: 1.2em;
   font-weight: 700;
-  max-width: 65%;
+  color: #0f172a !important;
+  max-width: 58%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7466,14 +7464,17 @@ main.main-content.home-layout-grid > .home-right-sidebar {
 .card-time-cloud-day-number {
   top: 2.65em;
   left: 1em;
-  font-size: 1.02em;
+  font-size: 0.98em;
   font-weight: 500;
-  opacity: 0.95;
+  color: #475569 !important;
+  max-width: 56%;
+  line-height: 1.35;
+  white-space: normal;
 }
 
-/* Chống đè chữ khi hover: Đẩy dòng ngày tháng xuống thấp hơn khi nhiệt độ phóng to */
+/* Chống đè chữ khi hover */
 .card-time-cloud:hover .card-time-cloud-day-number {
-  top: 3.6em !important;
+  top: 3.1em !important;
 }
 
 .card-time-cloud-hour {
@@ -7481,11 +7482,13 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   right: 0.75em;
   font-size: 1.55em;
   font-weight: 700;
+  color: #0284c7 !important; /* Số độ màu xanh dương nổi bật trên nền trắng */
 }
 
 .card-time-cloud:hover .card-time-cloud-hour {
-  top: 0.55em;
-  font-size: 2.15em !important; /* Cỡ chữ vừa phải để không chạm vào dòng bên trái */
+  top: 0.6em !important;
+  right: 0.65em !important;
+  font-size: 2.05em !important;
 }
 
 .card-time-cloud-subhour {
@@ -7493,6 +7496,43 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   left: 1em;
   font-size: 0.98em;
   font-weight: 600;
+  color: #334155 !important;
+}
+
+/* Chữ tự đổi sang màu trắng khi trời mưa hoặc khi bật Dark Mode */
+.card-time-cloud.is-rain .card-time-cloud-day,
+.card-time-cloud.is-rain .card-time-cloud-hour,
+body.dark-mode .card-time-cloud-day,
+body.dark-mode .card-time-cloud-hour,
+body.theme-dark .card-time-cloud-day,
+body.theme-dark .card-time-cloud-hour {
+  color: #f8fafc !important;
+}
+
+.card-time-cloud.is-rain .card-time-cloud-day-number,
+.card-time-cloud.is-rain .card-time-cloud-subhour,
+body.dark-mode .card-time-cloud-day-number,
+body.dark-mode .card-time-cloud-subhour,
+body.theme-dark .card-time-cloud-day-number,
+body.theme-dark .card-time-cloud-subhour {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .card-time-cloud,
+body.theme-dark .card-time-cloud {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .card-time-cloud .card-time-cloud-back,
+body.theme-dark .card-time-cloud .card-time-cloud-back {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+}
+
+body.dark-mode .card-time-cloud .card-time-cloud-front,
+body.theme-dark .card-time-cloud .card-time-cloud-front {
+  background: #0f172a !important;
+  border-top-color: #334155 !important;
 }
 
 /* Biểu tượng thời tiết góc dưới phải */
@@ -7504,7 +7544,6 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   font-size: 1.65em;
   line-height: 1;
   transition: 0.45s all ease;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
 }
 
 .card-time-cloud:hover .card-time-cloud-icon {
