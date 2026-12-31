@@ -1046,38 +1046,52 @@
   }
 
   // 2. Lấy dữ liệu thời tiết từ Open-Meteo (miễn phí, không cần API key)
-  async function fetchWeather(lat = 10.4602, lon = 105.6329, cityName = "Cao Lãnh") {
+    async function fetchWeather(lat = 10.4602, lon = 105.6329, cityName = "Cao Lãnh") {
     currentCity = cityName;
+    const apiHost = "api." + "open-meteo" + ".com";
+    const iconBox = document.getElementById("weather-icon-box");
+
     try {
-      const apiHost = "api." + "open-meteo" + ".com";
       const res = await fetch(`https://${apiHost}/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
       const data = await res.json();
       const temp = Math.round(data.current_weather.temperature);
       const code = data.current_weather.weathercode;
 
-      let isRain = false;
-      if (code === 0) weatherSummary = "Trời quang nắng đẹp";
-      else if (code <= 3) weatherSummary = "Có mây rải rác";
-      else if (code <= 48) weatherSummary = "Sương mù nhẹ";
-      else if (code <= 82) { weatherSummary = "Có mưa rào"; isRain = true; }
-      else { weatherSummary = "Mưa dông"; isRain = true; }
+      card.classList.remove("is-sunny", "is-rain", "is-fog");
+      if (rainGroup) rainGroup.style.display = "none";
+
+      if (code === 0) {
+        weatherSummary = "Trời quang nắng đẹp";
+        card.classList.add("is-sunny");
+        if (iconBox) iconBox.innerHTML = "☀️";
+      } else if (code <= 3) {
+        weatherSummary = "Có mây rải rác";
+        card.classList.add("is-sunny");
+        if (iconBox) iconBox.innerHTML = "⛅";
+      } else if (code <= 48) {
+        weatherSummary = "Sương mù nhẹ";
+        card.classList.add("is-fog");
+        if (iconBox) iconBox.innerHTML = "🌫️";
+      } else if (code <= 82) {
+        weatherSummary = "Có mưa rào";
+        card.classList.add("is-rain");
+        if (rainGroup) rainGroup.style.display = "block";
+        if (iconBox) iconBox.innerHTML = "🌧️";
+      } else {
+        weatherSummary = "Mưa dông";
+        card.classList.add("is-rain");
+        if (rainGroup) rainGroup.style.display = "block";
+        if (iconBox) iconBox.innerHTML = "⛈️";
+      }
 
       if (tempEl) tempEl.textContent = `${temp}°C`;
-
-      // Đổi hiệu ứng nền Nắng / Mưa theo thời tiết thật
-      if (isRain) {
-        card.classList.remove("is-sunny");
-        if (rainGroup) rainGroup.style.display = "block";
-      } else {
-        card.classList.add("is-sunny");
-        if (rainGroup) rainGroup.style.display = "none";
-      }
       updateClock();
     } catch (e) {
       weatherSummary = "Mất kết nối thời tiết";
       updateClock();
     }
   }
+
 
   // 3. Bấm vào thẻ để lấy đúng vị trí GPS của người dùng
   card.addEventListener("click", () => {
