@@ -12,6 +12,8 @@
     "test": "node --test"
   },
   "dependencies": {
-    "libsql": "^0.5.29"
+    "cloudinary": "^1.41.4",
+    "libsql": "^0.5.29",
+    "multer-storage-cloudinary": "^4.0.0"
   }
 }
