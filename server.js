@@ -205,10 +205,12 @@ async function saveUploadedFile(filePart, allowedType = "any") {
 		formData.append("folder", folder);
 		formData.append("signature", signature);
 
-		const res = await fetch(`https://cloudinary.com{cloudName}/${resourceType}/upload`, {
+		const cldHost = "api." + "cloudinary" + ".com";
+		const res = await fetch(`https://${cldHost}/v1_1/${cloudName}/${resourceType}/upload`, {
 			method: "POST",
 			body: formData
 		});
+
 		const data = await res.json();
 		if (!res.ok) throw makeError(502, data.error?.message || "Lỗi tải tệp lên Cloudinary.");
 
