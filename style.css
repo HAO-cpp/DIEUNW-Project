@@ -7539,3 +7539,67 @@ body.theme-dark .dnw-menu-btn:hover {
   width: 5.5em;
   transform: rotate(-20deg);
 }
+
+/* === 1. CHIA 2 CỘT NGANG HÀNG KIỂU FACEBOOK (DIEUNW) === */
+.home-layout-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 310px !important;
+  gap: 24px !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  align-items: start !important;
+}
+
+.home-feed-col {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.home-right-sidebar {
+  position: sticky !important;
+  top: 84px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+.home-right-sidebar .card-time-cloud {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* === 2. SỬA MÀU CHỮ RÕ NÉT KHI TRỜI NẮNG === */
+.card-time-cloud.is-sunny .card-time-cloud-back {
+  background: linear-gradient(135deg, #0284c7, #0369a1) !important; /* Xanh trời đậm hơn để nổi chữ trắng */
+}
+
+.card-time-cloud.is-sunny .card-time-cloud-front {
+  background: #f1f5f9 !important; /* Dải chân thẻ màu xám sáng dịu mắt */
+}
+
+.card-time-cloud.is-sunny .card-time-cloud-day,
+.card-time-cloud.is-sunny .card-time-cloud-hour {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.card-time-cloud.is-sunny .card-time-cloud-day-number {
+  color: #e0f2fe !important;
+}
+
+/* Giờ nằm trên dải sáng phía dưới nên để chữ tối màu cho dễ đọc */
+.card-time-cloud.is-sunny .card-time-cloud-subhour {
+  color: #1e293b !important;
+}
+
+@media (max-width: 860px) {
+  .home-layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .home-right-sidebar {
+    position: static !important;
+    order: -1;
+  }
+}
