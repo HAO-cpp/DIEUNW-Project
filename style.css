@@ -7303,3 +7303,196 @@ body.theme-dark .dnw-menu-btn:hover {
   border-color: #3b82f6;
   background-color: #1e293b;
 }
+
+/* === WIDGET THỜI TIẾT & ĐỒNG HỒ (DIEUNW) === */
+.card-time-cloud {
+  position: relative;
+  border-radius: 1em;
+  width: 100%;
+  min-width: 16em;
+  height: 7.5em;
+  z-index: 2;
+  border: solid 0.1em rgba(148, 163, 184, 0.35);
+  transition: 0.5s all ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.card-time-cloud-front {
+  width: 120%;
+  height: 12.5em;
+  background: #e2e8f0;
+  border-radius: 1em;
+  position: absolute;
+  z-index: 2;
+  top: 95%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud-back {
+  width: 120%;
+  height: 12.5em;
+  background: #64748b;
+  border-radius: 1em;
+  position: absolute;
+  z-index: 1;
+  top: 57.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.5s all ease-in-out;
+}
+
+/* Chế độ trời nắng ấm áp */
+.card-time-cloud.is-sunny .card-time-cloud-back {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+.card-time-cloud.is-sunny .card-time-cloud-front {
+  background: #fef3c7;
+}
+.card-time-cloud.is-sunny .card-time-cloud-day,
+.card-time-cloud.is-sunny .card-time-cloud-day-number,
+.card-time-cloud.is-sunny .card-time-cloud-hour,
+.card-time-cloud.is-sunny .card-time-cloud-subhour {
+  color: #ffffff;
+}
+
+.card-time-cloud:hover {
+  height: 13.5em;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.card-time-cloud:hover .card-time-cloud-front {
+  top: 105%;
+}
+
+.card-time-cloud:hover .card-time-cloud-back {
+  filter: blur(0.6em);
+}
+
+.card-time-cloud-back svg {
+  position: absolute;
+  z-index: 1;
+  top: -5em;
+  left: -2.5em;
+  width: 25em;
+  height: auto;
+  opacity: 0.45;
+  animation: rotate-cloud 15s linear infinite;
+  filter: blur(1.2em);
+}
+
+@keyframes rotate-cloud {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.card-time-cloud-rain {
+  width: 0.15em;
+  height: 2em;
+  background: linear-gradient(#ffffff, transparent);
+  z-index: 1;
+  position: absolute;
+  top: -5em;
+  transform: rotate(-20deg) translate(-2em);
+}
+
+.card-time-cloud:hover .card-time-cloud-rain {
+  animation: rain-effect 1s linear infinite;
+}
+
+@keyframes rain-effect {
+  0% { top: -5em; left: 0em; opacity: 0.6; }
+  90% { top: 12.5em; left: 6em; opacity: 0; }
+  100% { top: -5em; left: 0em; opacity: 0; }
+}
+
+.card-time-cloud-rain:nth-child(2) { transform: rotate(-20deg) translate(1em); }
+.card-time-cloud-rain:nth-child(3) { transform: rotate(-20deg) translate(3.5em); }
+.card-time-cloud-rain:nth-child(4) { transform: rotate(-20deg) translate(6em); }
+.card-time-cloud-rain:nth-child(5) { transform: rotate(-20deg) translate(8.5em); }
+.card-time-cloud-rain:nth-child(6) { transform: rotate(-20deg) translate(11em); }
+.card-time-cloud-rain:nth-child(7) { transform: rotate(-20deg) translate(13.5em); }
+.card-time-cloud-rain:nth-child(8) { transform: rotate(-20deg) translate(16em); }
+.card-time-cloud-rain:nth-child(9) { transform: rotate(-20deg) translate(18.5em); }
+.card-time-cloud-rain:nth-child(10) { transform: rotate(-20deg) translate(21em); }
+
+.card-time-cloud-day {
+  color: #f8fafc;
+  position: absolute;
+  z-index: 3;
+  top: 0.9em;
+  left: 0.8em;
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 700;
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud-day-number {
+  color: #e2e8f0;
+  position: absolute;
+  z-index: 3;
+  top: 2.7em;
+  left: 0.95em;
+  margin: 0;
+  font-size: 1.05em;
+  font-weight: 500;
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud-subhour {
+  color: #cbd5e1;
+  position: absolute;
+  z-index: 3;
+  bottom: 0.8em;
+  left: 0.95em;
+  margin: 0;
+  font-size: 0.95em;
+  font-weight: 600;
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud-hour {
+  color: #ffffff;
+  position: absolute;
+  z-index: 3;
+  top: 0.85em;
+  right: 0.75em;
+  margin: 0;
+  font-size: 1.45em;
+  font-weight: 700;
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud:hover .card-time-cloud-hour {
+  top: 0.55em;
+  font-size: 2.5em;
+}
+
+.card-time-cloud:hover .card-time-cloud-day,
+.card-time-cloud:hover .card-time-cloud-day-number,
+.card-time-cloud:hover .card-time-cloud-subhour,
+.card-time-cloud:hover .card-time-cloud-hour {
+  color: #1e293b;
+}
+
+.card-time-cloud-icon svg {
+  position: absolute;
+  z-index: 4;
+  bottom: 0.65em;
+  right: 0.85em;
+  width: 1.8em;
+  height: auto;
+  transition: 0.5s all ease-in-out;
+}
+
+.card-time-cloud:hover .card-time-cloud-icon svg {
+  bottom: 0.5em;
+  right: -0.8em;
+  width: 5.5em;
+  transform: rotate(-20deg);
+}

@@ -1018,4 +1018,92 @@
     } else {
         initHomePage();
     }
+(function initDieunwWeather() {
+  const card = document.getElementById("dieunw-weather-card");
+  if (!card) return;
+
+  const dayLocEl = document.getElementById("weather-day-location");
+  const dateDescEl = document.getElementById("weather-date-desc");
+  const tempEl = document.getElementById("weather-temp");
+  const clockEl = document.getElementById("weather-clock");
+  const rainGroup = document.getElementById("weather-rain-group");
+
+  let currentCity = "Cao Lãnh";
+  let weatherSummary = "Đang tải...";
+
+  // 1. Cập nhật đồng hồ và ngày tháng thực tế
+  function updateClock() {
+    const now = new Date();
+    const days = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    const dayName = days[now.getDay()];
+    const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+    const hours = String(now.getHours()).padStart(2, "0");
+    const mins = String(now.getMinutes()).padStart(2, "0");
+
+    if (dayLocEl) dayLocEl.textContent = `${dayName} • ${currentCity}`;
+    if (dateDescEl) dateDescEl.textContent = `${dateStr} • ${weatherSummary}`;
+    if (clockEl) clockEl.textContent = `🕒 ${hours}:${mins}`;
+  }
+
+  // 2. Lấy dữ liệu thời tiết từ Open-Meteo (miễn phí, không cần API key)
+  async function fetchWeather(lat = 10.4602, lon = 105.6329, cityName = "Cao Lãnh") {
+    currentCity = cityName;
+    try {
+      const apiHost = "https://open-meteo.com";
+      const res = await fetch(`https://${apiHost}/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+      const data = await res.json();
+      const temp = Math.round(data.current_weather.temperature);
+      const code = data.current_weather.weathercode;
+
+      let isRain = false;
+      if (code === 0) weatherSummary = "Trời quang nắng đẹp";
+      else if (code <= 3) weatherSummary = "Có mây rải rác";
+      else if (code <= 48) weatherSummary = "Sương mù nhẹ";
+      else if (code <= 82) { weatherSummary = "Có mưa rào"; isRain = true; }
+      else { weatherSummary = "Mưa dông"; isRain = true; }
+
+      if (tempEl) tempEl.textContent = `${temp}°C`;
+
+      // Đổi hiệu ứng nền Nắng / Mưa theo thời tiết thật
+      if (isRain) {
+        card.classList.remove("is-sunny");
+        if (rainGroup) rainGroup.style.display = "block";
+      } else {
+        card.classList.add("is-sunny");
+        if (rainGroup) rainGroup.style.display = "none";
+      }
+      updateClock();
+    } catch (e) {
+      weatherSummary = "Mất kết nối thời tiết";
+      updateClock();
+    }
+  }
+
+  // 3. Bấm vào thẻ để lấy đúng vị trí GPS của người dùng
+  card.addEventListener("click", () => {
+    if ("geolocation" in navigator) {
+      weatherSummary = "Đang định vị GPS...";
+      updateClock();
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          let city = "Vị trí của bạn";
+          try {
+            const geoHost = "nominatim.openstreetmap.org";
+            const geoRes = await fetch(`https://${geoHost}/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+            const geoData = await geoRes.json();
+            city = geoData.address?.city || geoData.address?.town || geoData.address?.county || "Vị trí của bạn";
+          } catch (_) {}
+          fetchWeather(latitude, longitude, city);
+        },
+        () => fetchWeather(10.4602, 105.6329, "Cao Lãnh")
+      );
+    }
+  });
+
+  updateClock();
+  setInterval(updateClock, 15000);
+  fetchWeather(); // Mặc định tải thời tiết Cao Lãnh ngay khi vào trang
+  })();
+
 })();
