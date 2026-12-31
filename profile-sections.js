@@ -2503,22 +2503,17 @@
 		openStudySetPlayer,
 		openHighlightViewer
 	};
-	function nangCapDropdownQuyenRiengTu() {
-	const selectIds = [
-		"plus-privacy-album",
-		"plus-privacy-achievements",
-		"plus-privacy-activity"
-	];
+	function nangCapTatCaDropdown() {
+	// Tự động tìm TẤT CẢ thẻ <select> đang hiển thị trên trang web
+	const allSelects = document.querySelectorAll("select");
 
-  	selectIds.forEach((id) => {
-    	const nativeSelect = document.getElementById(id);
-    	if (!nativeSelect || nativeSelect.dataset.upgraded === "1") return;
-    	nativeSelect.dataset.upgraded = "1";
+	allSelects.forEach((nativeSelect) => {
+		// Bỏ qua nếu đã nâng cấp rồi hoặc đang bị ẩn sẵn
+		if (nativeSelect.dataset.upgraded === "1" || nativeSelect.style.display === "none") return;
+		nativeSelect.dataset.upgraded = "1";
 
-    	// Ẩn thẻ select mặc định nhưng vẫn giữ lại để JS cũ đọc/lưu dữ liệu
 		nativeSelect.style.display = "none";
 
-		// Tạo khung dropdown mới
 		const wrapper = document.createElement("div");
 		wrapper.className = "dieunw-select";
 
@@ -2534,36 +2529,31 @@
 		const optionsList = document.createElement("div");
 		optionsList.className = "dieunw-options";
 
-		// Hàm cập nhật chữ hiển thị khớp với thẻ select gốc
 		function dongBoGiaoDien() {
 		const currentOption = nativeSelect.options[nativeSelect.selectedIndex];
 		selectedBox.querySelector(".selected-text").textContent = currentOption ? currentOption.text : "";
-		
-		optionsList.querySelectorAll(".dieunw-option").forEach((item) => {
-			item.classList.toggle("active", item.dataset.value === nativeSelect.value);
-		});
-		}
 
-		// Tạo các lựa chọn từ thẻ <option> gốc
+		// Tự động cập nhật lại danh sách option (phòng trường hợp dữ liệu tải trễ từ server)
+		optionsList.innerHTML = "";
 		Array.from(nativeSelect.options).forEach((opt) => {
-		const item = document.createElement("div");
-		item.className = "dieunw-option";
-		item.dataset.value = opt.value;
-		item.textContent = opt.text;
+			const item = document.createElement("div");
+			item.className = "dieunw-option";
+			if (opt.value === nativeSelect.value) item.classList.add("active");
+			item.dataset.value = opt.value;
+			item.textContent = opt.text;
 
-		item.addEventListener("click", (e) => {
+			item.addEventListener("click", (e) => {
 			e.stopPropagation();
 			nativeSelect.value = opt.value;
-			// Kích hoạt sự kiện change để code lưu dữ liệu cũ tự động chạy
 			nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
 			dongBoGiaoDien();
 			wrapper.classList.remove("open");
-		});
+			});
 
-		optionsList.appendChild(item);
+			optionsList.appendChild(item);
 		});
+		}
 
-		// Hỗ trợ bấm mở trên cả điện thoại/iPad lẫn di chuột trên máy tính
 		selectedBox.addEventListener("click", (e) => {
 		e.stopPropagation();
 		document.querySelectorAll(".dieunw-select.open").forEach((el) => {
@@ -2576,23 +2566,21 @@
 		wrapper.appendChild(optionsList);
 		nativeSelect.parentNode.insertBefore(wrapper, nativeSelect.nextSibling);
 
-		// Đồng bộ lần đầu và theo dõi nếu server nạp dữ liệu trễ
 		dongBoGiaoDien();
 		const observer = new MutationObserver(dongBoGiaoDien);
 		observer.observe(nativeSelect, { attributes: true, childList: true, subtree: true });
 		setTimeout(dongBoGiaoDien, 800);
 	});
 
-	// Bấm ra ngoài thì đóng menu
 	document.addEventListener("click", () => {
 		document.querySelectorAll(".dieunw-select.open").forEach((el) => el.classList.remove("open"));
 	});
 	}
 
-	// Chạy hàm khi trang tải xong
 	if (document.readyState === "loading") {
-	document.addEventListener("DOMContentLoaded", nangCapDropdownQuyenRiengTu);
+	document.addEventListener("DOMContentLoaded", nangCapTatCaDropdown);
 	} else {
-	nangCapDropdownQuyenRiengTu();
+	nangCapTatCaDropdown();
 	}
+
 })();
