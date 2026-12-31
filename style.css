@@ -7516,3 +7516,24 @@ main.main-content.home-layout-grid > .home-right-sidebar {
   transform: scale(1.25) rotate(-10deg);
 }
 
+/* === KHÔI PHỤC FONT OSWALD ĐẬM ĐẸP CHO THẺ THỜI TIẾT (DIEUNW) === */
+.card-time-cloud,
+.card-time-cloud p,
+.card-time-cloud span {
+  font-family: 'Oswald', sans-serif !important;
+  letter-spacing: 0.4px !important;
+}
+
+/* Chữ Thứ & Số độ: Đậm tối đa (700) */
+.card-time-cloud-day,
+.card-time-cloud-hour {
+  font-weight: 700 !important;
+}
+
+/* Chữ Ngày, Địa điểm & Đồng hồ: Đậm vừa (600) để sắc nét */
+.card-time-cloud-day-number,
+.card-time-cloud-subhour,
+.card-time-cloud-day span {
+  font-weight: 600 !important;
+}
+
