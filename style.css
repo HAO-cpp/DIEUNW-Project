@@ -7453,24 +7453,11 @@ main.main-content.home-layout-grid > .home-right-sidebar {
 /* Dòng 1: Thứ & Địa điểm (Giới hạn 55% chiều rộng để không chạm số độ) */
 /* Dòng 1: Thứ & Địa điểm */
 .card-time-cloud-day {
-  top: 0.8em !important;
-  left: 0.85em !important;
-  font-size: 1.15em !important;
-  font-weight: 700;
-  max-width: 55% !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
 }
-
-/* Dòng 2: Ngày/Tháng/Năm (Tăng top lên 3.15em để cách thoáng dòng Thứ ở trên) */
 .card-time-cloud-day-number {
-  top: 3.15em !important;
-  left: 0.95em !important;
-  font-size: 0.98em !important;
-  font-weight: 500;
-  opacity: 0.92;
-  max-width: 55% !important;
+  top: 4.1em !important; /* Đẩy dòng địa điểm xuống dưới một chút để không đụng dòng ngày vừa ngắt xuống */
 }
 
 /* Số độ bên phải (Khi hover phóng to thoải mái ở khoảng trống bên phải) */

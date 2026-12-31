@@ -1040,9 +1040,16 @@
     const hours = String(now.getHours()).padStart(2, "0");
     const mins = String(now.getMinutes()).padStart(2, "0");
 
-    if (dayLocEl) dayLocEl.textContent = `${dayName} • ${currentCity}`;
-    if (dateDescEl) dateDescEl.textContent = `${dateStr}`;
-    if (clockEl) clockEl.textContent = `${hours}:${mins} • ${weatherSummary}`;
+    // Dùng innerHTML và thẻ <br> để ép xuống dòng dứt khoát
+    if (dayLocEl) {
+      dayLocEl.innerHTML = `${dayName}<br><span style="font-size: 0.85em; font-weight: 500; opacity: 0.9;">${dateStr}</span>`;
+    }
+    if (dateDescEl) {
+      dateDescEl.textContent = `${currentCity}`;
+    }
+    if (clockEl) {
+      clockEl.textContent = `${hours}:${mins} • ${weatherSummary}`;
+    }
 
   }
 
