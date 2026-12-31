@@ -1,6 +1,15 @@
 /* =========================================================
    DIEUNW - GLOBAL DESIGN TOKENS, RESET & DARK MODE
    ========================================================= */
+/* Nhập font Oswald hỗ trợ đầy đủ tiếng Việt từ Google Fonts */
+@import url('https://googleapis.com');
+
+/* Ép toàn bộ các phần tử trên web DIEUNW đổi sang font mới */
+html, body, button, input, select, textarea, .dnw-selected, .dnw-option {
+  font-family: 'Oswald', sans-serif !important;
+  letter-spacing: 0.3px; /* Giãn nhẹ khoảng cách chữ để tiếng Việt có dấu không bị dính */
+}
+
 :root {
     --bg-body: #f3f8ff;
     --bg-surface: #ffffff;
