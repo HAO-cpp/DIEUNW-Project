@@ -1,5 +1,6 @@
 (() => {
-    const API_BASE = "https://" + "dieunw" + ".onrender.com";
+    window.API_BASE = window.API_BASE || "https://dieunw.onrender.com";
+    var API_BASE = window.API_BASE;
     const FALLBACK_AVATAR = "./DIEU.avif";
     const MUSIC_STATE_KEY = "dieunw_global_music_state";
 
