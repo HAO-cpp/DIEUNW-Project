@@ -7219,64 +7219,89 @@ body.theme-dark .dieunw-option:hover {
   display: none;
 }
 
-/* === SỬA BỐ CỤC MENU ĐIỀU HƯỚNG TRÊN PROFILE (DIEUNW) === */
-#main-nav-menu:not([hidden]) {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 10px !important;
+/* === MENU ĐIỀU HƯỚNG 4 NHÓM CHUẨN (DIEUNW) === */
+#main-nav-menu.dnw-nav-panel-fixed:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
   position: absolute !important;
   top: calc(100% + 10px) !important;
   left: 0 !important;
-  width: 340px !important;
-  max-width: 90vw !important;
+  width: 390px !important;
+  max-width: 92vw !important;
   padding: 16px !important;
   background-color: #ffffff !important;
-  border-radius: 16px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16) !important;
   border: 1px solid #e2e8f0 !important;
   z-index: 999999 !important;
 }
 
-/* Nút đầu tiên (Trang chủ) hoặc nút lẻ nằm full chiều ngang nếu cần */
-#main-nav-menu .nav-item {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  padding: 10px 12px !important;
-  border-radius: 12px !important;
-  border: 1px solid #e2e8f0 !important;
-  background-color: #ffffff !important;
-  color: #1e293b !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-  box-sizing: border-box !important;
-  transition: all 0.2s ease !important;
+.dnw-menu-group.has-border {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
 }
 
-#main-nav-menu .nav-item:hover {
-  border-color: #2563eb !important;
-  color: #2563eb !important;
-  background-color: #eff6ff !important;
+.dnw-menu-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 8px;
+  letter-spacing: 0.4px;
 }
 
-/* Tự động đổi sang giao diện tối khi bật Dark Mode */
-body.dark-mode #main-nav-menu:not([hidden]),
-body.theme-dark #main-nav-menu:not([hidden]) {
+.dnw-menu-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.dnw-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dnw-menu-btn:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+}
+
+/* Giao diện tối (Dark Mode) */
+body.dark-mode #main-nav-menu.dnw-nav-panel-fixed:not([hidden]),
+body.theme-dark #main-nav-menu.dnw-nav-panel-fixed:not([hidden]) {
   background-color: #1e293b !important;
   border-color: #334155 !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
 }
 
-body.dark-mode #main-nav-menu .nav-item,
-body.theme-dark #main-nav-menu .nav-item {
-  background-color: #0f172a !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
+body.dark-mode .dnw-menu-group.has-border,
+body.theme-dark .dnw-menu-group.has-border {
+  border-top-color: #334155;
 }
 
-body.dark-mode #main-nav-menu .nav-item:hover,
-body.theme-dark #main-nav-menu .nav-item:hover {
-  border-color: #3b82f6 !important;
-  background-color: #1e293b !important;
+body.dark-mode .dnw-menu-title,
+body.theme-dark .dnw-menu-title {
+  color: #94a3b8;
+}
+
+body.dark-mode .dnw-menu-btn,
+body.theme-dark .dnw-menu-btn {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark-mode .dnw-menu-btn:hover,
+body.theme-dark .dnw-menu-btn:hover {
+  border-color: #3b82f6;
+  background-color: #1e293b;
 }

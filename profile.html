@@ -1098,31 +1098,71 @@ window.addEventListener("load", () => {
   const menu = document.getElementById("main-nav-menu");
   if (!btn || !menu) return;
 
+  // Dựng lại đúng 4 nhóm tiêu đề và bố cục chuẩn như Trang chủ
+  const links = Array.from(menu.querySelectorAll("a.nav-item"));
+  if (links.length > 0 && !menu.querySelector(".dnw-menu-group")) {
+    const groups = [
+      { title: "KHÁM PHÁ & GIẢI TRÍ", cols: 3, items: ["Trang chủ", "Video", "Kho nhạc"] },
+      { title: "GÓC HỌC TẬP", cols: 2, items: ["Phòng tự học", "Học nhóm"] },
+      { title: "KẾT NỐI BẠN BÈ", cols: 2, items: ["Bạn bè", "Tin nhắn", "Phòng trò chuyện"], fullLast: true },
+      { title: "CÂU LẠC BỘ & TIN TỨC", cols: 2, items: ["CLB", "Thông báo"] }
+    ];
+
+    menu.innerHTML = "";
+    menu.classList.add("dnw-nav-panel-fixed");
+
+    groups.forEach((g, idx) => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "dnw-menu-group";
+      if (idx > 0) groupEl.classList.add("has-border");
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "dnw-menu-title";
+      titleEl.textContent = g.title;
+      groupEl.appendChild(titleEl);
+
+      const gridEl = document.createElement("div");
+      gridEl.className = "dnw-menu-grid";
+      gridEl.style.gridTemplateColumns = `repeat(${g.cols}, 1fr)`;
+
+      g.items.forEach((name, i) => {
+        const link = links.find(el => el.textContent.trim() === name);
+        if (link) {
+          link.className = "dnw-menu-btn";
+          if (g.fullLast && i === g.items.length - 1) {
+            link.style.gridColumn = "1 / -1"; // Nút Phòng trò chuyện dàn hết chiều ngang
+          }
+          gridEl.appendChild(link);
+        }
+      });
+
+      groupEl.appendChild(gridEl);
+      menu.appendChild(groupEl);
+    });
+  }
+
+  // Bật / tắt menu
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
 
-    const isCurrentlyOpen = btn.getAttribute("aria-expanded") === "true";
-    const nextState = !isCurrentlyOpen;
-
-    btn.setAttribute("aria-expanded", String(nextState));
-    if (nextState) {
+    const nextOpen = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(nextOpen));
+    if (nextOpen) {
       menu.removeAttribute("hidden");
-      menu.style.removeProperty("display"); // Trả lại đúng bố cục gốc (ảnh 2)
-      menu.style.setProperty("z-index", "100000", "important");
+      menu.style.setProperty("display", "flex", "important");
     } else {
       menu.setAttribute("hidden", "");
-      menu.style.removeProperty("display");
+      menu.style.setProperty("display", "none", "important");
     }
   }, true);
 
-  // Chỉ đóng menu khi thực sự bấm ra ngoài nút và ngoài menu
   document.addEventListener("click", (e) => {
     if (!btn.contains(e.target) && !menu.contains(e.target)) {
       btn.setAttribute("aria-expanded", "false");
       menu.setAttribute("hidden", "");
-      menu.style.removeProperty("display");
+      menu.style.setProperty("display", "none", "important");
     }
   });
 });
